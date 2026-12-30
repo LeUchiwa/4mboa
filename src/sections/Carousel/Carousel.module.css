@@ -1,0 +1,28 @@
+.section {
+  max-width: var(--container-max);
+  margin: 0 auto var(--space-xl);
+  padding: 0 var(--container-padding);
+}
+
+.track {
+  display: flex;
+  gap: 62px;
+  overflow-x: auto;
+  padding: 20px;
+  background: var(--color-bg-carousel);
+  border-radius: var(--radius-sm);
+  scroll-snap-type: x mandatory;
+}
+
+.track::-webkit-scrollbar {
+  height: 8px;
+}
+
+.track::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.track > * {
+  scroll-snap-align: start;
+}

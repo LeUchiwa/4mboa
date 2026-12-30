@@ -1,0 +1,164 @@
+.container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  overflow: hidden;
+  background: linear-gradient(135deg, #0E7A00 0%, #FCD116 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1A1A1A;
+  font-weight: 600;
+  margin-bottom: var(--space-xl);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(4px);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.leftPanel,
+.rightPanel {
+  padding: var(--space-2xl);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.leftPanel {
+  background: rgba(14, 122, 0, 0.95);
+  color: white;
+}
+
+.rightPanel {
+  background: rgba(252, 209, 22, 0.95);
+  color: #1A1A1A;
+}
+
+.panelHeader {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.panelTitle {
+  font-family: var(--font-title);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.panelSubtitle {
+  font-family: var(--font-body);
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.input {
+  width: 100%;
+  padding: 16px 22px;
+  border-radius: var(--radius-full);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  background: white;
+  color: #1A1A1A;
+}
+
+.input:focus {
+  outline: 2px solid var(--color-primary);
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-top: var(--space-xs);
+}
+
+.submitBtn,
+.registerBtn {
+  padding: 16px;
+  border-radius: var(--radius-full);
+  border: none;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  margin-top: var(--space-sm);
+}
+
+.submitBtn:hover,
+.registerBtn:hover {
+  transform: scale(1.02);
+}
+
+.submitBtn {
+  background: #FCD116;
+  color: #1A1A1A;
+}
+
+.registerBtn {
+  background: #0E7A00;
+  color: white;
+}
+
+.switchLink {
+  text-align: center;
+  font-size: 14px;
+}
+
+.switchLink a {
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.errorMsg {
+  color: #CE1126;
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 8px 12px;
+  background: rgba(206, 17, 38, 0.08);
+  border-radius: var(--radius-sm);
+  margin: 0;
+  text-align: center;
+}

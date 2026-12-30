@@ -1,0 +1,12 @@
+.title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--color-primary);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-primary);
+  margin-bottom: var(--space-lg);
+}
+
+.center { text-align: center; }

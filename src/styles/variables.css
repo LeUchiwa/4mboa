@@ -1,0 +1,49 @@
+:root {
+  /* Palette africain contemporain */
+  --color-primary: #0E7A00;        /* vert profond, accents */
+  --color-primary-dark: #0A5A00;
+  --color-accent: #E8B931;         /* or doux, badges */
+  --color-accent-soft: #F5E6B8;
+  --color-danger: #CE1126;
+  --color-black: #1A1A1A;          /* pas de noir pur */
+  --color-ink: #2C2C2C;
+  --color-gray: #6B6B6B;
+  --color-gray-light: #E8E4DC;     /* gris chaud */
+  --color-bg: #FDFCF9;             /* blanc cassé chaud */
+  --color-bg-alt: #F7F3EC;         /* section alternée */
+  --color-white: #FFFFFF;
+  --color-border: #E5DFD3;
+
+  /* Typographie éditoriale */
+  --font-title: 'DM Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-accent: 'Inria Serif', Georgia, serif;
+  --font-logo: 'Irish Grover', cursive;
+
+  /* Rayons */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  /* Espacements */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  /* Ombres douces */
+  --shadow-sm: 0 1px 3px rgba(26, 26, 26, 0.06);
+  --shadow-md: 0 4px 16px rgba(26, 26, 26, 0.08);
+  --shadow-lg: 0 12px 32px rgba(26, 26, 26, 0.12);
+
+  /* Layout */
+  --container-max: 1280px;
+  --container-padding: 24px;
+
+  /* Transitions */
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}

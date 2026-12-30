@@ -1,0 +1,179 @@
+.hero {
+  background: var(--color-secondary, #FCD116);
+  padding: var(--space-2xl) 0 var(--space-xl);
+  overflow: hidden;
+  position: relative;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .inner {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-2xl);
+    min-height: 600px;
+  }
+}
+
+/* --- CONTENU TEXTE --- */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: relative;
+  z-index: 2;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-primary);
+  font-family: var(--font-title);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  align-self: flex-start;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #1A1A1A;
+}
+
+.title em {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-primary);
+}
+
+@media (min-width: 768px) {
+  .title { font-size: 76px; }
+}
+
+.lead {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  color: #2C2C2C;
+  max-width: 480px;
+  opacity: 0.85;
+}
+
+.cta {
+  margin-top: var(--space-sm);
+}
+
+/* --- STATS --- */
+.stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.stats > div:not(.divider) {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats strong {
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 800;
+  color: #1A1A1A;
+}
+
+.stats span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #2C2C2C;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(0,0,0,0.1);
+}
+
+/* --- VISUEL (Image + Décors) --- */
+.visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 400px;
+  z-index: 1;
+}
+
+/* Cercle doré derrière la tête */
+.circleAccent {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 280px;
+  height: 280px;
+  background: #F5E6B8;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+/* Arche verte avec fondu en bas */
+.archShape {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 400px;
+  background: linear-gradient(to bottom, var(--color-primary) 60%, transparent 100%);
+  border-radius: 160px 160px 0 0;
+  z-index: -2;
+}
+
+/* Image avec masque pour fondre le bas */
+.heroImage {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+  
+  /* L'effet nuage/fondu en bas */
+  -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+}
+
+@media (max-width: 960px) {
+  .circleAccent { width: 200px; height: 200px; }
+  .archShape { width: 260px; height: 320px; border-radius: 130px 130px 0 0; }
+  .heroImage { max-width: 320px; }
+  .stats { flex-wrap: wrap; gap: var(--space-md); }
+  .divider { display: none; }
+}
