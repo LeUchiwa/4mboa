@@ -26,22 +26,8 @@ export default function Checkout() {
   const [declaringPayment, setDeclaringPayment] = useState(false);
   const settings = useSettings();
   const [deliveryMode, setDeliveryMode] = useState('delivery');
-  const [vendorShippings, setVendorShippings] = useState({});
 
-  useEffect(() => {
-    const sellerIds = [...new Set(items.map(i => i.seller_id).filter(Boolean))];
-    if (sellerIds.length === 0) return;
-    import('../lib/supabaseClient').then(({ supabase }) => {
-      supabase.from('profiles')
-        .select('id, shop_name, shipping_douala, shipping_other')
-        .in('id', sellerIds)
-        .then(({ data }) => {
-          const map = {};
-          (data || []).forEach(v => { map[v.id] = v; });
-          setVendorShippings(map);
-        });
-    });
-  }, [items]);
+
   const currentCode = buildPaymentCodes(settings)[paymentMethod === 'orange' ? 'orange' : 'mtn'];
   const [form, setForm] = useState({
     fullName: '',
@@ -73,8 +59,9 @@ export default function Checkout() {
       const price = parseFloat(String(it.price).replace(/[^\d]/g, '')) || 0;
       return s + price * it.quantity;
     }, 0);
-    const shippingDouala = vendor?.shipping_douala ?? Number(settings?.shipping_douala || 2000);
-    const shippingOther = vendor?.shipping_other ?? Number(settings?.shipping_other || 5000);
+    // Frais de livraison : uniquement depuis les settings plateforme (admin)
+    const shippingDouala = Number(settings?.shipping_douala || 2000);
+    const shippingOther = Number(settings?.shipping_other || 5000);
     const baseShipping = isDouala ? shippingDouala : shippingOther;
     const shipping = deliveryMode === 'pickup' ? 0 : baseShipping;
     const commission = +(subtotal * commissionPct / 100).toFixed(2);

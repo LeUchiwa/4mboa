@@ -62,8 +62,6 @@ export default function VendorDashboard() {
     bio: user?.bio || '',
     momo_number: user?.momo_number || '',
     momo_operator: user?.momo_operator || 'mtn',
-    shipping_douala: user?.shipping_douala ?? '',
-    shipping_other: user?.shipping_other ?? '',
   });
   const [profileSaving, setProfileSaving] = useState(false);
   const [kycFiles, setKycFiles] = useState({ recto: null, verso: null, proof: null });
@@ -79,8 +77,6 @@ export default function VendorDashboard() {
         bio: user.bio || '',
         momo_number: user.momo_number || '',
         momo_operator: user.momo_operator || 'mtn',
-        shipping_douala: user.shipping_douala ?? '',
-        shipping_other: user.shipping_other ?? '',
       });
     }
   }, [user?.id]);
@@ -234,8 +230,6 @@ export default function VendorDashboard() {
         bio: profileForm.bio,
         momo_number: profileForm.momo_number,
         momo_operator: profileForm.momo_operator,
-        shipping_douala: profileForm.shipping_douala === '' ? null : Number(profileForm.shipping_douala),
-        shipping_other: profileForm.shipping_other === '' ? null : Number(profileForm.shipping_other),
       }).eq('id', user.id);
       if (error) throw error;
       updateUser({
@@ -245,8 +239,6 @@ export default function VendorDashboard() {
         bio: profileForm.bio,
         momo_number: profileForm.momo_number,
         momo_operator: profileForm.momo_operator,
-        shipping_douala: profileForm.shipping_douala === '' ? null : Number(profileForm.shipping_douala),
-        shipping_other: profileForm.shipping_other === '' ? null : Number(profileForm.shipping_other),
       });
       alert('Profil mis à jour !');
     } catch (err) { alert('Erreur : ' + err.message); }
@@ -841,21 +833,6 @@ export default function VendorDashboard() {
                     <label><MoneyIcon size={14} /> Numéro Mobile Money</label>
                     <input type="tel" placeholder="6XX XXX XXX" value={profileForm.momo_number} onChange={e => setProfileForm({...profileForm, momo_number: e.target.value})} required />
                     <span className={styles.fieldHint}>Affiché aux clients au moment du paiement.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.profileSection}>
-                <h3 className={styles.profileSectionTitle}>Frais de livraison (optionnel)</h3>
-                <p className={styles.profileSectionHint}>Laissez vide pour utiliser les tarifs par défaut de la plateforme (2 000 FCFA Douala / 5 000 FCFA hors Douala).</p>
-                <div className={styles.profileFieldGrid}>
-                  <div className={styles.field}>
-                    <label>Douala (FCFA)</label>
-                    <input type="number" step="100" min="0" placeholder="2000" value={profileForm.shipping_douala} onChange={e => setProfileForm({...profileForm, shipping_douala: e.target.value})} />
-                  </div>
-                  <div className={styles.field}>
-                    <label>Hors Douala (FCFA)</label>
-                    <input type="number" step="100" min="0" placeholder="5000" value={profileForm.shipping_other} onChange={e => setProfileForm({...profileForm, shipping_other: e.target.value})} />
                   </div>
                 </div>
               </div>
