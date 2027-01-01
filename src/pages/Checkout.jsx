@@ -47,6 +47,23 @@ export default function Checkout() {
   const isDouala = form.city === 'Douala';
   const commissionPct = Number(settings?.commission_pct || 2.5);
 
+  const [vendorShops, setVendorShops] = useState({});
+
+  useEffect(() => {
+    const sellerIds = [...new Set(items.map(i => i.seller_id).filter(Boolean))];
+    if (sellerIds.length === 0) return;
+    import('../lib/supabaseClient').then(({ supabase }) => {
+      supabase.from('public_profiles')
+        .select('id, shop_name')
+        .in('id', sellerIds)
+        .then(({ data }) => {
+          const map = {};
+          (data || []).forEach(v => { map[v.id] = v; });
+          setVendorShops(map);
+        });
+    });
+  }, [items]);
+
   const bySeller = {};
   items.forEach(it => {
     const sid = it.seller_id || 'unknown';
@@ -54,7 +71,7 @@ export default function Checkout() {
     bySeller[sid].push(it);
   });
   const sellerGroups = Object.entries(bySeller).map(([sellerId, sellerItems]) => {
-    const vendor = vendorShippings[sellerId];
+    const vendor = vendorShops[sellerId];
     const subtotal = sellerItems.reduce((s, it) => {
       const price = parseFloat(String(it.price).replace(/[^\d]/g, '')) || 0;
       return s + price * it.quantity;
