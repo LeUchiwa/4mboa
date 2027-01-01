@@ -19,7 +19,7 @@ export default function Shop() {
       setError('');
       try {
         const { data: prof, error: profErr } = await supabase
-          .from('profiles')
+          .from('public_profiles')
           .select('id, shop_name, bio, avatar_url, phone, address')
           .eq('id', id)
           .maybeSingle();

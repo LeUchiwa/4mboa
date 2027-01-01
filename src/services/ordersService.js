@@ -159,8 +159,8 @@ export async function fetchCustomerOrders() {
   const sellerIds = [...new Set((data || []).map(o => o.seller_id).filter(Boolean))];
   if (sellerIds.length > 0) {
     const { data: vendors } = await supabase
-      .from('profiles')
-      .select('id, shop_name, momo_number, momo_operator, phone')
+      .from('public_profiles')
+      .select('id, shop_name, phone')
       .in('id', sellerIds);
     const map = {};
     (vendors || []).forEach(v => { map[v.id] = v; });
