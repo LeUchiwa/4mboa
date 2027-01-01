@@ -104,6 +104,21 @@ export default function Login() {
               <button type="submit" className={styles.submitBtn} disabled={loginLoading}>
                 {loginLoading ? 'Connexion…' : 'Se connecter'}
               </button>
+
+              <div style={{ textAlign: 'center', marginTop: 12 }}>
+                <Link
+                  to="/forgot-password"
+                  style={{
+                    fontFamily: 'var(--font-body)',
+                    fontSize: 13,
+                    fontWeight: 600,
+                    color: 'rgba(255, 255, 255, 0.9)',
+                    textDecoration: 'underline',
+                  }}
+                >
+                  Mot de passe oublié ?
+                </Link>
+              </div>
             </form>
 
             <p className={styles.switchLink}>

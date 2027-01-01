@@ -520,3 +520,23 @@
   border-bottom: 1px solid var(--color-border);
 }
 .menuLogout:hover { background: rgba(206, 17, 38, 0.06); }
+
+.langSwitcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  font-size: 18px;
+  transition: all var(--transition);
+  padding: 0;
+  line-height: 1;
+}
+.langSwitcher:hover {
+  border-color: var(--color-primary);
+  transform: scale(1.05);
+}

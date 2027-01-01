@@ -20,8 +20,9 @@ const CATEGORY_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  { label: 'Politique de confidentialité', to: '#' },
-  { label: 'Conditions générales', to: '#' },
+  { label: 'Conditions générales de vente', to: '/cgv' },
+  { label: "Conditions générales d'utilisation", to: '/cgu' },
+  { label: 'Politique de confidentialité', to: '/confidentialite' },
   { label: 'Mentions légales', to: '#' },
   { label: 'Politique de retour', to: '#' },
 ];
@@ -72,9 +73,11 @@ export default function Footer() {
         <div className={styles.column}>
           <span className={styles.columnTitle}>Légal</span>
           <div className={styles.links}>
-            {LEGAL_LINKS.map((l) => (
-              <a key={l.label} href={l.to}>{l.label}</a>
-            ))}
+            {LEGAL_LINKS.map((l) =>
+              l.to.startsWith("/")
+                ? <Link key={l.label} to={l.to}>{l.label}</Link>
+                : <a key={l.label} href={l.to}>{l.label}</a>
+            )}
           </div>
           <div className={styles.contact}>
             <EnvelopeIcon size={16} />

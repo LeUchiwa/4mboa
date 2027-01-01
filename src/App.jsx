@@ -5,6 +5,8 @@ import { FavoritesProvider } from './context/FavoritesContext';
 import CartDrawer from './components/cart/CartDrawer/CartDrawer';
 import Home from './pages/Home';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 import Profile from './pages/Profile';
 import CustomerOrders from './pages/CustomerOrders';
 import Vendor from './pages/Vendor';
@@ -13,6 +15,9 @@ import VendorPay from './pages/VendorPay';
 import AdminRoute from './components/AdminRoute';
 import AdminPayments from './pages/AdminPayments';
 import Shop from './pages/Shop';
+import Terms from './pages/Terms';
+import SalesTerms from './pages/SalesTerms';
+import Privacy from './pages/Privacy';
 import VendorDashboard from './pages/VendorDashboard';
 import Checkout from './pages/Checkout';
 import Category from './pages/Category';
@@ -32,12 +37,17 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/vendor" element={<Vendor />} />
               <Route path="/vendor/packs" element={<VendorPacks />} />
               <Route path="/vendor/pay" element={<VendorPay />} />
               <Route path="/admin/payments" element={<AdminRoute><AdminPayments /></AdminRoute>} />
               <Route path="/shop/:id" element={<Shop />} />
+              <Route path="/cgu" element={<Terms />} />
+              <Route path="/cgv" element={<SalesTerms />} />
+              <Route path="/confidentialite" element={<Privacy />} />
               <Route path="/vendor/dashboard" element={<VendorDashboard />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/category/:slug" element={<Category />} />
